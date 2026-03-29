@@ -1,0 +1,9 @@
+build/
+cache/
+
+boids_export.csv
+boids_report.pdf
+DataTest.csv
+
+.DS_Store
+.vscode/

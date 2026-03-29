@@ -1,0 +1,5 @@
+profile,detect_good_lo,detect_good_hi,detect_soft_lo,detect_soft_hi,kill_good_lo,kill_good_hi,kill_soft_lo,kill_soft_hi,predator_kpd_ref,pop_drift_soft
+mixed,0.18,0.60,0.03,0.90,0.03,0.22,0.00,0.40,0.22,0.35
+urban,0.10,0.45,0.02,0.75,0.01,0.18,0.00,0.32,0.14,0.48
+wetland,0.14,0.56,0.02,0.84,0.02,0.20,0.00,0.34,0.18,0.40
+wild,0.20,0.62,0.04,0.90,0.03,0.25,0.00,0.42,0.28,0.30

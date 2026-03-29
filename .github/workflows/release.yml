@@ -1,0 +1,68 @@
+name: release-desktop
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-release:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            preset: macos-arm64-vcpkg
+            build_preset: build
+            triplet: arm64-osx
+            artifact_name: BiodiversityBoids-macos-arm64
+          - os: macos-13
+            preset: macos-x64-vcpkg
+            build_preset: build-x64-mac
+            triplet: x64-osx
+            artifact_name: BiodiversityBoids-macos-intel
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg "$HOME/vcpkg" || true
+          "$HOME/vcpkg/bootstrap-vcpkg.sh"
+          "$HOME/vcpkg/vcpkg" install glfw3 glad curl nlohmann-json --triplet "${{ matrix.triplet }}"
+
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.build_preset }} -j
+
+      - name: Package
+        env:
+          ARTIFACT_NAME: ${{ matrix.artifact_name }}
+        run: |
+          mkdir -p "dist/$ARTIFACT_NAME"
+          cp build/biodiversity_boids "dist/$ARTIFACT_NAME/"
+          cp README.md "dist/$ARTIFACT_NAME/"
+          cp Run_Release_BiodiversityBoids.command "dist/$ARTIFACT_NAME/Run_BiodiversityBoids.command"
+          cp -R data "dist/$ARTIFACT_NAME/data"
+          chmod +x "dist/$ARTIFACT_NAME/biodiversity_boids"
+          chmod +x "dist/$ARTIFACT_NAME/Run_BiodiversityBoids.command"
+          cd dist
+          zip -r "${ARTIFACT_NAME}.zip" "$ARTIFACT_NAME"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: dist/${{ matrix.artifact_name }}.zip
+
+      - name: Attach zip to GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.artifact_name }}.zip

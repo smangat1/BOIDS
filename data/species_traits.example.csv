@@ -1,0 +1,4 @@
+scientific_name,body,activity,mass_kg,target_kills_per_day,base_kill_prob,attack_interval_sec,kill_budget_per_day,chase_fatigue_gain,chase_fatigue_rec,slope_cost,human_avoid,water_cross,prey_mask,prey_min_mass_kg,prey_max_mass_kg
+Buteo jamaicensis,aerial,diurnal,1.1,0.8,0.18,80,1.0,0.9,1.2,0.2,0.3,0.95,mammal|bird,0.03,1.10
+Procyon lotor,mammal,nocturnal,8.0,0.10,0.12,140,0.20,1.2,0.9,1.1,0.5,0.62,mammal|reptile,0.02,0.40
+Canis latrans,mammal,cathemeral,11.0,0.35,0.28,120,0.45,1.1,1.0,1.0,0.7,0.36,mammal|bird|reptile,0.05,10.00

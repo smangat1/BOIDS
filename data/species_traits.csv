@@ -1,0 +1,1 @@
+scientific_name,body,activity,mass_kg,target_kills_per_day,base_kill_prob,attack_interval_sec,kill_budget_per_day,chase_fatigue_gain,chase_fatigue_rec,slope_cost,human_avoid,water_cross,prey_mask,prey_min_mass_kg,prey_max_mass_kg
